@@ -15,4 +15,19 @@ export const work = {
   liveLabel: 'Live',
   codeLabel: 'Code',
   screenshotPlaceholder: '[ screenshot ]',
+  modal: {
+    closeLabel: 'Close case study',
+    prevLabel: 'Previous project',
+    nextLabel: 'Next project',
+    overviewLabel: 'Overview',
+    highlightsLabel: 'Highlights',
+    detailsLabel: 'Details',
+    stackLabel: 'Stack',
+    /** Labels for the `meta` parts, in order (e.g. `2026 · Solo project · Live`). */
+    factLabels: ['Year', 'Type', 'Status'],
+    liveCta: 'Visit live site',
+    codeCta: 'View source',
+    nextUp: 'Next project',
+    keyHint: 'Esc to close · ← → to browse',
+  },
 }

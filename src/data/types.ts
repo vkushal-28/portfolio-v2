@@ -120,6 +120,8 @@ export type Project = {
   codeUrl: string
   /** Screenshot URL; the card shows a placeholder until set. */
   image?: string
+  /** Key features for the case-study modal. */
+  highlights?: readonly string[]
 }
 
 export type TechBadge = {
