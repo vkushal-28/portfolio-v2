@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, type Variants } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CodeXml } from 'lucide-react'
 import { ease, rise, spring } from '@/components/motion'
 import { Badge, Card, Chip, IconButton, NavLink } from '@/components/ui'
 import { work, type Project } from '@/data'
@@ -11,6 +11,8 @@ type ProjectCardProps = {
   featured: boolean
   /** Seconds before the entrance (second card in a row waits a beat). */
   delay: number
+  /** Opens the case-study modal. */
+  onOpen: () => void
 }
 
 const mediaIn = (delay: number): Variants => ({
@@ -23,7 +25,7 @@ const bodyIn = (delay: number): Variants => ({
   show: { transition: { delayChildren: delay + 0.55, staggerChildren: 0.1 } },
 })
 
-export function ProjectCard({ project, featured, delay }: ProjectCardProps) {
+export function ProjectCard({ project, featured, delay, onOpen }: ProjectCardProps) {
   const reduce = useReducedMotion()
 
   return (
@@ -46,8 +48,10 @@ export function ProjectCard({ project, featured, delay }: ProjectCardProps) {
     >
       <motion.div
         variants={mediaIn(delay)}
+        // Pointer shortcut; keyboard users open it with the arrow button.
+        onClick={onOpen}
         className={cn(
-          'relative overflow-hidden border-b border-ln2 bg-s2',
+          'relative cursor-pointer overflow-hidden border-b border-ln2 bg-s2',
           featured ? 'h-[260px] md:h-[420px] sm:h-[300px]' : 'h-[260px] sm:h-[300px]',
         )}
       >
@@ -79,7 +83,8 @@ export function ProjectCard({ project, featured, delay }: ProjectCardProps) {
             {project.title}
           </h3>
           <IconButton
-            href={project.liveUrl}
+            onClick={onOpen}
+            aria-haspopup="dialog"
             label={work.caseStudyLabel}
             icon={
               <ArrowRight className="size-5 transition-transform duration-500 ease-expo group-hover/card:-rotate-45 group-hover/card:text-bg" />
@@ -101,7 +106,10 @@ export function ProjectCard({ project, featured, delay }: ProjectCardProps) {
               <NavLink href={project.liveUrl} trailing="↗">
                 {work.liveLabel}
               </NavLink>
-              <NavLink href={project.codeUrl} trailing="↗">
+              <NavLink
+                href={project.codeUrl}
+                trailing={<CodeXml className="size-4" strokeWidth={2.25} />}
+              >
                 {work.codeLabel}
               </NavLink>
             </div>
